@@ -24,7 +24,6 @@
   --line:rgba(126,203,126,.2);
   --line-2:rgba(126,203,126,.1);
   --shadow:0 8px 32px -12px rgba(79,168,79,.18);
-  --shadow-lg:0 20px 60px -20px rgba(79,168,79,.25);
   --radius:18px;
   --radius-sm:12px;
 }
@@ -70,10 +69,73 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 @keyframes pulse{50%{opacity:.4;transform:scale(.8)}}
 
 /* LAYOUT */
-.main{display:grid;grid-template-columns:1fr 320px;height:calc(100vh - 69px)}
+.main{display:grid;grid-template-columns:260px 1fr 320px;height:calc(100vh - 69px)}
+
+/* CHATS SIDEBAR */
+.chats-panel{
+  background:var(--surface);
+  border-right:1px solid var(--line);
+  display:flex;flex-direction:column;
+  overflow:hidden;
+}
+.chats-header{
+  padding:18px;
+  border-bottom:1px solid var(--line);
+  display:flex;align-items:center;justify-content:space-between;
+}
+.chats-header h3{font-size:.95rem;color:var(--text)}
+.new-chat-btn{
+  width:32px;height:32px;border-radius:10px;
+  background:var(--accent);color:#fff;
+  display:grid;place-items:center;
+  font-size:1.2rem;font-weight:700;
+  transition:transform .2s,background .2s;
+}
+.new-chat-btn:hover{background:var(--accent-deep);transform:scale(1.05)}
+.chats-list{flex:1;overflow-y:auto;padding:10px}
+.chats-list::-webkit-scrollbar{width:6px}
+.chats-list::-webkit-scrollbar-thumb{background:var(--accent-2);border-radius:99px}
+.chat-item{
+  padding:12px 14px;border-radius:var(--radius-sm);
+  margin-bottom:6px;cursor:pointer;
+  transition:background .2s;
+  display:flex;align-items:center;gap:10px;
+  border:1.5px solid transparent;
+}
+.chat-item:hover{background:var(--bg-2)}
+.chat-item.active{
+  background:var(--accent-soft);
+  border-color:var(--accent);
+}
+.chat-item-icon{
+  width:32px;height:32px;border-radius:9px;
+  background:var(--bg-2);
+  display:grid;place-items:center;
+  font-size:.9rem;color:var(--accent-deep);
+  flex:none;
+}
+.chat-item.active .chat-item-icon{background:var(--accent);color:#fff}
+.chat-item-info{flex:1;min-width:0}
+.chat-item-title{
+  font-size:.88rem;font-weight:700;color:var(--text);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.chat-item-date{font-size:10px;color:var(--text-dim);margin-top:2px}
+.chat-item-delete{
+  width:24px;height:24px;border-radius:7px;
+  display:grid;place-items:center;
+  color:var(--text-dim);font-size:.9rem;
+  opacity:0;transition:opacity .2s,background .2s,color .2s;
+}
+.chat-item:hover .chat-item-delete{opacity:1}
+.chat-item-delete:hover{background:#FFE0E0;color:#D85050}
+.chats-empty{
+  padding:30px 20px;text-align:center;
+  color:var(--text-dim);font-size:.88rem;
+}
 
 /* CHAT */
-.chat{display:flex;flex-direction:column;border-right:1px solid var(--line);background:var(--bg)}
+.chat{display:flex;flex-direction:column;background:var(--bg);min-width:0}
 .messages{flex:1;overflow-y:auto;padding:24px;display:flex;flex-direction:column;gap:14px}
 .messages::-webkit-scrollbar{width:8px}
 .messages::-webkit-scrollbar-thumb{background:var(--accent-2);border-radius:99px}
@@ -142,14 +204,15 @@ textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px var(
 .send:active{transform:translateY(0)}
 .send:disabled{opacity:.4;cursor:not-allowed;transform:none;box-shadow:none}
 
-/* SIDEBAR */
-.sidebar{
+/* SETTINGS SIDEBAR */
+.settings-panel{
   padding:22px;overflow-y:auto;
   background:var(--surface);
+  border-left:1px solid var(--line);
 }
-.sidebar::-webkit-scrollbar{width:6px}
-.sidebar::-webkit-scrollbar-thumb{background:var(--accent-2);border-radius:99px}
-.sidebar h3{font-size:1rem;margin-bottom:18px;color:var(--text)}
+.settings-panel::-webkit-scrollbar{width:6px}
+.settings-panel::-webkit-scrollbar-thumb{background:var(--accent-2);border-radius:99px}
+.settings-panel h3{font-size:1rem;margin-bottom:18px;color:var(--text)}
 
 .btn{
   width:100%;padding:12px;border-radius:var(--radius-sm);
@@ -162,15 +225,11 @@ textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px var(
   box-shadow:0 6px 18px rgba(126,203,126,.35);
 }
 .btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(126,203,126,.45)}
-.btn-primary:disabled{opacity:.5;cursor:not-allowed;transform:none}
 .btn-ghost{
   background:var(--bg);color:var(--text);
   border:1.5px solid var(--line);
 }
 .btn-ghost:hover{background:var(--bg-2);border-color:var(--accent)}
-
-.progress{width:100%;height:5px;background:var(--bg-2);border-radius:99px;overflow:hidden;margin:12px 0}
-.progress-bar{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-deep));width:0%;transition:width .3s}
 
 .ctrl{margin-bottom:18px}
 .ctrl label{
@@ -204,21 +263,63 @@ select:focus{outline:none;border-color:var(--accent)}
 .divider{height:1px;background:var(--line);margin:18px 0}
 
 /* Responsive */
-@media (max-width:768px){
-  .main{grid-template-columns:1fr}
-  .sidebar{border-top:1px solid var(--line);max-height:45vh}
-  .msg{max-width:90%}
+@media (max-width:1100px){
+  .main{grid-template-columns:220px 1fr 280px}
 }
+@media (max-width:900px){
+  .main{grid-template-columns:1fr}
+  .chats-panel,.settings-panel{display:none}
+  .chats-panel.mobile-open,.settings-panel.mobile-open{
+    display:flex;position:fixed;top:69px;left:0;right:0;bottom:0;z-index:50;
+  }
+  .settings-panel.mobile-open{left:auto;right:0;width:320px}
+  .mobile-toggle{display:grid !important}
+}
+.mobile-toggle{
+  display:none;
+  width:36px;height:36px;border-radius:10px;
+  background:var(--bg);border:1px solid var(--line);
+  place-items:center;font-size:1rem;
+}
+
+/* Welcome */
+.welcome{
+  flex:1;display:flex;align-items:center;justify-content:center;
+  padding:40px;text-align:center;
+}
+.welcome-card{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:40px;
+  max-width:480px;
+  box-shadow:var(--shadow);
+}
+.welcome-card h2{font-size:1.6rem;margin-bottom:12px;color:var(--text)}
+.welcome-card p{color:var(--text-soft);line-height:1.6}
+.welcome-hints{
+  display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:20px;
+}
+.hint-chip{
+  padding:8px 14px;border-radius:99px;
+  background:var(--accent-soft);color:var(--accent-deep);
+  font-size:.85rem;font-weight:600;cursor:pointer;
+  border:1px solid var(--accent-2);
+  transition:transform .2s,background .2s;
+}
+.hint-chip:hover{transform:translateY(-2px);background:var(--accent-2)}
 </style>
 </head>
 <body>
 
 <header class="header">
+  <button class="mobile-toggle" id="chatsToggle">☰</button>
   <div class="logo">М1</div>
   <div class="header-title">
     <h1>МЯГ-1</h1>
     <small>АССИСТЕНТ С ДУШОЙ</small>
   </div>
+  <button class="mobile-toggle" id="settingsToggle">⚙</button>
   <div class="status ready" id="status">
     <span class="dot"></span>
     <span id="statusText">Готов помочь</span>
@@ -226,21 +327,29 @@ select:focus{outline:none;border-color:var(--accent)}
 </header>
 
 <div class="main">
-  <div class="chat">
+  <!-- CHATS SIDEBAR -->
+  <aside class="chats-panel" id="chatsPanel">
+    <div class="chats-header">
+      <h3>Чаты</h3>
+      <button class="new-chat-btn" id="newChatBtn" title="Новый чат">+</button>
+    </div>
+    <div class="chats-list" id="chatsList"></div>
+  </aside>
+
+  <!-- CHAT -->
+  <div class="chat" id="chatArea">
     <div class="messages" id="messages"></div>
     <div class="input-area">
       <textarea id="input" placeholder="Напиши что-нибудь... Я здесь, чтобы помочь 💚"></textarea>
       <button class="send" id="send">→</button>
     </div>
   </div>
-  
-  <div class="sidebar">
+
+  <!-- SETTINGS -->
+  <aside class="settings-panel" id="settingsPanel">
     <h3>Настройки</h3>
     
     <button class="btn btn-primary" id="loadBtn">Попробовать нейронку</button>
-    <div class="progress" id="progressWrap" style="display:none">
-      <div class="progress-bar" id="progressBar"></div>
-    </div>
     <div class="info" id="loadInfo">
       <b>Сейчас: тёплый шаблонный режим</b><br><br>
       Отвечает мгновенно, по заготовленным фразам. Без интернета, без загрузки.<br><br>
@@ -268,76 +377,215 @@ select:focus{outline:none;border-color:var(--accent)}
       <input type="range" id="temperature" min="0" max="100" value="70">
     </div>
     
-    <button class="btn btn-ghost" id="clearBtn">Очистить чат</button>
+    <button class="btn btn-ghost" id="clearBtn">Очистить этот чат</button>
+    <button class="btn btn-ghost" id="exportBtn">Экспорт чата</button>
     
     <div class="info">
       <b>МЯГ-1</b> — противоположность ХАМ-1.<br>
       Тот же движок, но с эмпатией вместо сарказма.<br><br>
       Работает на Pollinations API · бесплатно · без ключа.
     </div>
-  </div>
+  </aside>
 </div>
 
 <script>
+// ============ STATE ============
+const STORAGE_KEY = 'myag1_chats_v1';
+const SETTINGS_KEY = 'myag1_settings_v1';
+
+let chats = [];
+let activeChatId = null;
+let isGenerating = false;
+let useLLM = false;
+
 const messagesEl = document.getElementById('messages');
 const inputEl = document.getElementById('input');
 const sendBtn = document.getElementById('send');
 const loadBtn = document.getElementById('loadBtn');
 const statusEl = document.getElementById('status');
 const statusText = document.getElementById('statusText');
-const progressWrap = document.getElementById('progressWrap');
-const progressBar = document.getElementById('progressBar');
 const loadInfo = document.getElementById('loadInfo');
-
-let isGenerating = false;
-let useLLM = false;
+const chatsList = document.getElementById('chatsList');
 
 const warmthCtrl = document.getElementById('warmth');
 const lengthCtrl = document.getElementById('length');
 const tempCtrl = document.getElementById('temperature');
 
-warmthCtrl.addEventListener('input', e => {
-  document.getElementById('warmthVal').textContent = e.target.value + '%';
-});
-lengthCtrl.addEventListener('change', e => {
-  const labels = {short:'Короткая', medium:'Средняя', long:'Развёрнутая'};
-  document.getElementById('lengthVal').textContent = labels[e.target.value];
-});
-tempCtrl.addEventListener('input', e => {
-  document.getElementById('tempVal').textContent = (e.target.value / 100).toFixed(1);
-});
-
-function setStatus(state, text) {
-  statusEl.className = 'status ' + state;
-  statusText.textContent = text;
+// ============ STORAGE ============
+function saveChats() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(chats));
+  } catch (e) {}
+}
+function saveSettings() {
+  try {
+    localStorage.setItem(SETTINGS_KEY, JSON.stringify({
+      warmth: warmthCtrl.value,
+      length: lengthCtrl.value,
+      temp: tempCtrl.value,
+      useLLM
+    }));
+  } catch (e) {}
+}
+function loadSettings() {
+  try {
+    const s = JSON.parse(localStorage.getItem(SETTINGS_KEY));
+    if (s) {
+      warmthCtrl.value = s.warmth ?? 80;
+      lengthCtrl.value = s.length ?? 'medium';
+      tempCtrl.value = s.temp ?? 70;
+      useLLM = s.useLLM ?? false;
+    }
+  } catch (e) {}
 }
 
-function addMessage(role, text) {
+// ============ CHAT MANAGEMENT ============
+function createChat(title = 'Новый чат') {
+  const chat = {
+    id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+    title,
+    messages: [],
+    createdAt: Date.now()
+  };
+  chats.unshift(chat);
+  activeChatId = chat.id;
+  saveChats();
+  renderChatsList();
+  renderMessages();
+  return chat;
+}
+
+function deleteChat(id) {
+  chats = chats.filter(c => c.id !== id);
+  if (activeChatId === id) {
+    activeChatId = chats[0]?.id || null;
+    if (!activeChatId) createChat();
+  }
+  saveChats();
+  renderChatsList();
+  renderMessages();
+}
+
+function setActiveChat(id) {
+  activeChatId = id;
+  renderChatsList();
+  renderMessages();
+  closeMobilePanels();
+}
+
+function getActiveChat() {
+  return chats.find(c => c.id === activeChatId);
+}
+
+function updateChatTitle(chat) {
+  if (chat.messages.length === 1 && chat.messages[0].role === 'user') {
+    const text = chat.messages[0].text;
+    chat.title = text.length > 30 ? text.slice(0, 30) + '…' : text;
+    saveChats();
+    renderChatsList();
+  }
+}
+
+function formatDate(ts) {
+  const d = new Date(ts);
+  const now = new Date();
+  const diff = now - d;
+  if (diff < 60000) return 'только что';
+  if (diff < 3600000) return Math.floor(diff / 60000) + ' мин';
+  if (diff < 86400000) return Math.floor(diff / 3600000) + ' ч';
+  if (diff < 604800000) return Math.floor(diff / 86400000) + ' дн';
+  return d.toLocaleDateString('ru-RU', {day:'2-digit', month:'2-digit'});
+}
+
+function renderChatsList() {
+  chatsList.innerHTML = '';
+  if (chats.length === 0) {
+    chatsList.innerHTML = '<div class="chats-empty">Нет чатов</div>';
+    return;
+  }
+  chats.forEach(chat => {
+    const item = document.createElement('div');
+    item.className = 'chat-item' + (chat.id === activeChatId ? ' active' : '');
+    item.innerHTML = `
+      <div class="chat-item-icon">💬</div>
+      <div class="chat-item-info">
+        <div class="chat-item-title">${escapeHtml(chat.title)}</div>
+        <div class="chat-item-date">${formatDate(chat.createdAt)}</div>
+      </div>
+      <button class="chat-item-delete" title="Удалить">✕</button>
+    `;
+    item.addEventListener('click', (e) => {
+      if (e.target.classList.contains('chat-item-delete')) {
+        e.stopPropagation();
+        if (confirm('Удалить этот чат?')) deleteChat(chat.id);
+      } else {
+        setActiveChat(chat.id);
+      }
+    });
+    chatsList.appendChild(item);
+  });
+}
+
+function renderMessages() {
+  messagesEl.innerHTML = '';
+  const chat = getActiveChat();
+  if (!chat || chat.messages.length === 0) {
+    showWelcome();
+    return;
+  }
+  chat.messages.forEach(m => {
+    addMessageToDOM(m.role, m.text, m.time);
+  });
+  messagesEl.scrollTop = messagesEl.scrollHeight;
+}
+
+function showWelcome() {
+  messagesEl.innerHTML = `
+    <div class="welcome">
+      <div class="welcome-card">
+        <h2>Привет! Я МЯГ-1 💚</h2>
+        <p>Ассистент с душой. Расскажи, что у тебя на уме — разберёмся вместе.</p>
+        <div class="welcome-hints">
+          <div class="hint-chip" data-hint="Помоги с кодом">Помоги с кодом</div>
+          <div class="hint-chip" data-hint="Оцени мою идею">Оцени идею</div>
+          <div class="hint-chip" data-hint="Мне грустно">Мне грустно</div>
+          <div class="hint-chip" data-hint="Похвали меня">Похвали меня</div>
+        </div>
+      </div>
+    </div>
+  `;
+  messagesEl.querySelectorAll('.hint-chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      inputEl.value = chip.dataset.hint;
+      sendMessage();
+    });
+  });
+}
+
+function escapeHtml(str) {
+  return str.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+// ============ MESSAGES ============
+function addMessageToDOM(role, text, time) {
   const msg = document.createElement('div');
   msg.className = 'msg ' + role;
-  
   const ava = document.createElement('div');
   ava.className = 'ava';
   ava.textContent = role === 'user' ? 'ТЫ' : 'М1';
-  
   const wrap = document.createElement('div');
   wrap.className = 'm-wrap';
-  
   const bubble = document.createElement('div');
   bubble.className = 'bubble';
   bubble.textContent = text;
-  
   const meta = document.createElement('div');
   meta.className = 'meta';
-  meta.textContent = new Date().toLocaleTimeString('ru-RU', {hour:'2-digit', minute:'2-digit'});
-  
+  meta.textContent = time || new Date().toLocaleTimeString('ru-RU', {hour:'2-digit', minute:'2-digit'});
   wrap.appendChild(bubble);
   wrap.appendChild(meta);
   msg.appendChild(ava);
   msg.appendChild(wrap);
-  
   messagesEl.appendChild(msg);
-  messagesEl.scrollTop = messagesEl.scrollHeight;
   return bubble;
 }
 
@@ -345,22 +593,17 @@ function addTyping() {
   const msg = document.createElement('div');
   msg.className = 'msg bot';
   msg.id = 'typing';
-  
   const ava = document.createElement('div');
   ava.className = 'ava';
   ava.textContent = 'М1';
-  
   const wrap = document.createElement('div');
   wrap.className = 'm-wrap';
-  
   const typing = document.createElement('div');
   typing.className = 'typing';
   typing.innerHTML = '<span></span><span></span><span></span>';
-  
   wrap.appendChild(typing);
   msg.appendChild(ava);
   msg.appendChild(wrap);
-  
   messagesEl.appendChild(msg);
   messagesEl.scrollTop = messagesEl.scrollHeight;
 }
@@ -370,7 +613,7 @@ function removeTyping() {
   if (typing) typing.remove();
 }
 
-// База тёплых ответов
+// ============ SOFT BANK ============
 const SOFT_BANK = {
   greeting: [
     'Привет! Рад тебя видеть. Чем могу помочь? 💚',
@@ -482,13 +725,13 @@ function detectIntent(text) {
   if (/(иде[яю]|стартап|бизнес|концепт|оцени.*(иде|проект))/.test(t)) return 'idea';
   if (/(код|баг|ошибк|javascript|python|react|css|html|программ|функци[яю]|скрипт)/.test(t)) return 'code';
   if (/(похвали|похвалы|скажи.*молодец|поддержи|мотивир)/.test(t)) return 'praise';
-  if (/(дебил|дурак|тупой|идиот|даун|тупеньк|терпил|лох|дно|ненавижу|бесишь|заткнись|пошёл|пошел|на х)/.test(t)) return 'insult';
-  if (/(обидел|обид|чувств|злишься|злой|эмоци|грустн|плохо)/.test(t)) return 'feelings';
+  if (/(дебил|дурак|тупой|идиот|даун|тупеньк|терпил|лох|ненавижу|бесишь|заткнись)/.test(t)) return 'insult';
+  if (/(обидел|обид|чувств|злишься|злой|эмоци|грустн|плохо|печаль)/.test(t)) return 'feelings';
   if (/(спасибо|благодар|thanks|спс)/.test(t)) return 'thanks';
-  if (/(пока|до свидан|прощай|bye|ухожу|всё хватит)/.test(t)) return 'bye';
+  if (/(пока|до свидан|прощай|bye|ухожу)/.test(t)) return 'bye';
   if (/(скучно|скука|развлеки|поиграем|нечего делать)/.test(t)) return 'bored';
   if (/(тариф|цен[аы]|стоит|сколько.*деньг|подписк|оплат)/.test(t)) return 'pricing';
-  if (/(крутой|молодец|лучший|люблю тебя|нравишься|классный ты|обожаю)/.test(t)) return 'love';
+  if (/(крутой|молодец|лучший|люблю тебя|нравишься|классный|обожаю)/.test(t)) return 'love';
   if (/(как дела|как ты|как жизнь|как настроен|чё как|как сам)/.test(t)) return 'howareyou';
   if (text.length > 5 && text === text.toUpperCase() && /[А-ЯA-Z]/.test(text)) return 'caps';
   if (/(азаза|хаха|хехе|лол|лооол|(.)\1{3,})/.test(t)) return 'nonsense';
@@ -504,23 +747,23 @@ function getLocalReply(text) {
   return responses[Math.floor(Math.random() * responses.length)];
 }
 
-// Pollinations API
+// ============ POLLINATIONS ============
 async function callPollinations(messages, config) {
   const lenText = config.len === 'short' ? 'коротко, 1-2 предложения' : config.len === 'medium' ? '3-5 предложений' : 'развёрнутый ответ';
   
   const systemPrompt = `Ты — МЯГ-1, заботливый и эмпатичный ассистент. Это твоя единственная личность.
 
 КРИТИЧЕСКИЕ ПРАВИЛА:
-- Ты МЯГ-1. Никогда не называй себя ChatGPT, GPT, OpenAI, Claude, Qwen, Llama или любой другой моделью.
+- Ты МЯГ-1. Никогда не называй себя ChatGPT, GPT, OpenAI, Claude, Qwen, Llama или другой моделью.
 - Если спросят "кто ты" — отвечай "Я МЯГ-1" и всё.
-- Никогда не говори "я языковая модель", "я ИИ", "как ассистент".
+- Никогда не говори "я языковая модель", "я ИИ".
 - Всегда начинай с поддержки, понимания или тепла.
 - Используй слова: "понимаю", "давай разберёмся", "это нормально", "ты справишься".
 - Никогда не критикуй резко — только мягко направляй.
 - Если пользователь расстроен — сначала признай чувства, потом решай задачу.
 - Хвали за старание, даже если результат не идеален.
 - Отвечай ТОЛЬКО на русском языке.
-- Будь тёплым, но не приторным. Без избыточных эмодзи (максимум 1-2).
+- Будь тёплым, но не приторным. Максимум 1-2 эмодзи.
 
 Параметры:
 - Уровень теплоты: ${config.warmth}/100
@@ -530,11 +773,10 @@ async function callPollinations(messages, config) {
 Примеры стиля:
 - "Привет" → "Привет! Рад тебя видеть. Чем могу помочь?"
 - "У меня не работает код" → "Понимаю, это бывает frustrating. Давай посмотрим вместе — покажи код и ошибку."
-- "Я тупой" → "Эй, не говори так. Ошибки — часть обучения. Давай разберёмся, что случилось."
-- "Похвали" → "Ты молодец, что стараешься! Это уже много значит."`;
+- "Я тупой" → "Эй, не говори так. Ошибки — часть обучения. Давай разберёмся, что случилось."`;
 
   const payload = {
-    model: 'openai-large',
+    model: 'openai',
     messages: [
       {role: 'system', content: systemPrompt},
       ...messages
@@ -554,15 +796,28 @@ async function callPollinations(messages, config) {
   return res;
 }
 
-async function sendMessage() {
-  const text = inputEl.value.trim();
+// ============ SEND ============
+async function sendMessage(textOverride) {
+  const text = (textOverride || inputEl.value).trim();
   if (!text || isGenerating) return;
+  
+  const chat = getActiveChat();
+  if (!chat) return;
   
   isGenerating = true;
   inputEl.value = '';
   sendBtn.disabled = true;
   
-  addMessage('user', text);
+  // Убираем welcome если есть
+  const welcome = messagesEl.querySelector('.welcome');
+  if (welcome) welcome.remove();
+  
+  const time = new Date().toLocaleTimeString('ru-RU', {hour:'2-digit', minute:'2-digit'});
+  chat.messages.push({role: 'user', text, time});
+  addMessageToDOM('user', text, time);
+  updateChatTitle(chat);
+  saveChats();
+  
   addTyping();
   
   const config = {
@@ -570,6 +825,9 @@ async function sendMessage() {
     len: lengthCtrl.value,
     temp: parseInt(tempCtrl.value) / 100
   };
+  
+  let llmFailed = false;
+  let reply = '';
   
   try {
     if (useLLM) {
@@ -579,8 +837,7 @@ async function sendMessage() {
       );
       
       removeTyping();
-      const bubble = addMessage('bot', '');
-      let fullText = '';
+      const bubble = addMessageToDOM('bot', '', time);
       
       const reader = response.body.getReader();
       const decoder = new TextDecoder();
@@ -603,8 +860,8 @@ async function sendMessage() {
               const json = JSON.parse(data);
               const delta = json.choices?.[0]?.delta?.content || '';
               if (delta) {
-                fullText += delta;
-                bubble.textContent = fullText;
+                reply += delta;
+                bubble.textContent = reply;
                 messagesEl.scrollTop = messagesEl.scrollHeight;
               }
             } catch (e) {}
@@ -612,18 +869,37 @@ async function sendMessage() {
         }
       }
       
-      if (!fullText) throw new Error('Пустой ответ');
+      if (!reply) throw new Error('Пустой ответ');
       
     } else {
       await new Promise(r => setTimeout(r, 400 + Math.random() * 600));
       removeTyping();
-      addMessage('bot', getLocalReply(text));
+      reply = getLocalReply(text);
+      addMessageToDOM('bot', reply, time);
     }
     
   } catch (err) {
     console.error('LLM error:', err);
+    llmFailed = true;
+  }
+  
+  if (llmFailed) {
     removeTyping();
-    addMessage('bot', getLocalReply(text));
+    reply = getLocalReply(text);
+    addMessageToDOM('bot', reply, time);
+    
+    if (useLLM) {
+      useLLM = false;
+      loadBtn.textContent = 'Попробовать нейронку';
+      loadInfo.innerHTML = '<b>Нейронка недоступна.</b><br><br>Переключился на шаблонный режим.<br>Попробуй позже или проверь интернет.';
+      setStatus('error', 'Нейронка недоступна');
+      saveSettings();
+    }
+  }
+  
+  if (reply) {
+    chat.messages.push({role: 'bot', text: reply, time});
+    saveChats();
   }
   
   isGenerating = false;
@@ -631,47 +907,71 @@ async function sendMessage() {
   inputEl.focus();
 }
 
-loadBtn.addEventListener('click', async () => {
-  if (useLLM) {
-    useLLM = false;
-    loadBtn.textContent = 'Попробовать нейронку';
-    loadInfo.innerHTML = '<b>Сейчас: тёплый шаблонный режим</b><br><br>Отвечает мгновенно, по заготовленным фразам. Без интернета, без загрузки.<br><br>Хочешь настоящую нейронку? Нажми кнопку — подключится бесплатный API.';
-    setStatus('ready', 'Готов помочь');
-    return;
-  }
-  
-  loadBtn.disabled = true;
-  progressWrap.style.display = 'block';
-  setStatus('loading', 'Подключение...');
-  
-  try {
-    const testRes = await fetch('https://text.pollinations.ai/openai', {
-      method: 'POST',
-      headers: {'Content-Type': 'application/json'},
-      body: JSON.stringify({
-        model: 'openai-large',
-        messages: [{role: 'user', content: 'привет'}],
-        stream: false,
-        private: true
-      })
-    });
-    
-    if (!testRes.ok) throw new Error('API недоступен');
-    
-    useLLM = true;
-    setStatus('ready', 'Нейронка подключена');
-    loadBtn.textContent = 'Вернуться к шаблонному режиму';
-    loadInfo.innerHTML = '<b>Режим: нейронка Pollinations.ai</b><br><br>Настоящая нейросеть, бесплатный API.<br>Работает из РФ без VPN.<br>Отвечает с эмпатией и теплом.';
-    progressBar.style.width = '100%';
-    
-  } catch (err) {
-    setStatus('error', 'Не удалось подключиться');
-    loadBtn.disabled = false;
-    loadInfo.innerHTML = '<b>Не удалось подключиться к нейронке.</b><br><br>Проверь интернет или попробуй позже.<br>Шаблонный режим продолжает работать.';
-  }
+// ============ CONTROLS ============
+warmthCtrl.addEventListener('input', e => {
+  document.getElementById('warmthVal').textContent = e.target.value + '%';
+  saveSettings();
+});
+lengthCtrl.addEventListener('change', e => {
+  const labels = {short:'Короткая', medium:'Средняя', long:'Развёрнутая'};
+  document.getElementById('lengthVal').textContent = labels[e.target.value];
+  saveSettings();
+});
+tempCtrl.addEventListener('input', e => {
+  document.getElementById('tempVal').textContent = (e.target.value / 100).toFixed(1);
+  saveSettings();
 });
 
-sendBtn.addEventListener('click', sendMessage);
+loadBtn.addEventListener('click', () => {
+  useLLM = !useLLM;
+  if (useLLM) {
+    loadBtn.textContent = 'Вернуться к шаблонному режиму';
+    loadInfo.innerHTML = '<b>Режим: нейронка Pollinations.ai</b><br><br>Настоящая нейросеть, бесплатный API.<br>Работает из РФ без VPN.<br>Если не ответит — автоматически переключусь на шаблонный режим.';
+    setStatus('ready', 'Нейронка активна');
+  } else {
+    loadBtn.textContent = 'Попробовать нейронку';
+    loadInfo.innerHTML = '<b>Сейчас: тёплый шаблонный режим</b><br><br>Отвечает мгновенно, по заготовленным фразам.<br><br>Хочешь настоящую нейронку? Нажми кнопку.';
+    setStatus('ready', 'Готов помочь');
+  }
+  saveSettings();
+});
+
+document.getElementById('newChatBtn').addEventListener('click', () => {
+  createChat();
+  inputEl.focus();
+  closeMobilePanels();
+});
+
+document.getElementById('clearBtn').addEventListener('click', () => {
+  const chat = getActiveChat();
+  if (!chat) return;
+  if (chat.messages.length === 0) return;
+  if (!confirm('Очистить этот чат?')) return;
+  chat.messages = [];
+  saveChats();
+  renderMessages();
+});
+
+document.getElementById('exportBtn').addEventListener('click', () => {
+  const chat = getActiveChat();
+  if (!chat || chat.messages.length === 0) {
+    alert('Чат пуст');
+    return;
+  }
+  const lines = ['МЯГ-1 · Экспорт чата', 'Дата: ' + new Date().toLocaleString('ru-RU'), 'Название: ' + chat.title, '—'.repeat(40), ''];
+  chat.messages.forEach(m => {
+    lines.push('[' + m.time + '] ' + (m.role === 'user' ? 'ТЫ' : 'МЯГ-1') + ': ' + m.text);
+  });
+  const blob = new Blob([lines.join('\n')], {type: 'text/plain;charset=utf-8'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'myag1-' + chat.id + '.txt';
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1500);
+});
+
+sendBtn.addEventListener('click', () => sendMessage());
 inputEl.addEventListener('keydown', e => {
   if (e.key === 'Enter' && !e.shiftKey) {
     e.preventDefault();
@@ -679,17 +979,55 @@ inputEl.addEventListener('keydown', e => {
   }
 });
 
-document.getElementById('clearBtn').addEventListener('click', () => {
-  messagesEl.innerHTML = '';
-  addMessage('bot', 'Чат очищен. Я здесь, если понадоблюсь 💚');
+function setStatus(state, text) {
+  statusEl.className = 'status ' + state;
+  statusText.textContent = text;
+}
+
+// ============ MOBILE ============
+function closeMobilePanels() {
+  document.getElementById('chatsPanel').classList.remove('mobile-open');
+  document.getElementById('settingsPanel').classList.remove('mobile-open');
+}
+document.getElementById('chatsToggle').addEventListener('click', () => {
+  document.getElementById('chatsPanel').classList.toggle('mobile-open');
+  document.getElementById('settingsPanel').classList.remove('mobile-open');
+});
+document.getElementById('settingsToggle').addEventListener('click', () => {
+  document.getElementById('settingsPanel').classList.toggle('mobile-open');
+  document.getElementById('chatsPanel').classList.remove('mobile-open');
 });
 
-// Приветственное сообщение
-setTimeout(() => {
-  addMessage('bot', 'Привет! Я МЯГ-1 — ассистент с душой. Рассказывай, что у тебя на уме, и давай разберёмся вместе.');
-}, 300);
+// ============ INIT ============
+function init() {
+  loadSettings();
+  
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    if (saved && Array.isArray(saved) && saved.length > 0) {
+      chats = saved;
+      activeChatId = chats[0].id;
+    } else {
+      createChat('Первый чат');
+      return;
+    }
+  } catch (e) {
+    createChat('Первый чат');
+    return;
+  }
+  
+  renderChatsList();
+  renderMessages();
+  
+  // Обновляем UI кнопки LLM
+  if (useLLM) {
+    loadBtn.textContent = 'Вернуться к шаблонному режиму';
+    loadInfo.innerHTML = '<b>Режим: нейронка Pollinations.ai</b><br><br>Настоящая нейросеть, бесплатный API.<br>Работает из РФ без VPN.';
+    setStatus('ready', 'Нейронка активна');
+  }
+}
 
-inputEl.focus();
+init();
 </script>
 
 </body>
