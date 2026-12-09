@@ -33,7 +33,6 @@ h1,h2,h3{font-weight:800;letter-spacing:-.02em}
 button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
 .hidden{display:none !important}
 
-/* AUTH */
 .auth-overlay{position:fixed;inset:0;z-index:100;background:linear-gradient(135deg,var(--bg),var(--bg-2));display:flex;align-items:center;justify-content:center;padding:20px}
 .auth-card{background:var(--surface);border-radius:var(--radius);padding:36px;max-width:400px;width:100%;box-shadow:var(--shadow);border:1px solid var(--line)}
 .auth-card h2{font-size:1.6rem;text-align:center;margin-bottom:6px}
@@ -50,7 +49,6 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 .auth-error{color:var(--danger);font-size:.85rem;margin-top:10px;text-align:center;min-height:18px}
 .auth-footer{text-align:center;margin-top:16px;font-size:.82rem;color:var(--text-dim);line-height:1.5}
 
-/* HEADER */
 .header{padding:12px 20px;background:var(--surface);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;box-shadow:0 2px 12px rgba(79,168,79,.06);position:relative;z-index:10}
 .logo{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:grid;place-items:center;color:#fff;font-weight:800;font-size:.95rem;box-shadow:0 4px 14px rgba(126,203,126,.4)}
 .header-title{display:flex;flex-direction:column}
@@ -65,10 +63,8 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 .status .dot{width:7px;height:7px;border-radius:50%;background:var(--accent-deep);box-shadow:0 0 6px var(--accent)}
 .online-count{font-size:11px;color:var(--purple-deep);font-weight:700;padding:4px 10px;background:var(--purple-soft);border-radius:99px}
 
-/* LAYOUT */
 .main{display:grid;grid-template-columns:280px 1fr 300px;height:calc(100vh - 63px)}
 
-/* CHATS PANEL */
 .chats-panel{background:var(--surface);border-right:1px solid var(--line);display:flex;flex-direction:column;overflow:hidden}
 .chats-header{padding:14px 16px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}
 .chats-header h3{font-size:.9rem}
@@ -95,14 +91,11 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 .chat-item-info{flex:1;min-width:0}
 .chat-item-title{font-size:.85rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .chat-item-date{font-size:9px;color:var(--text-dim);margin-top:1px}
-.chat-item-unread{background:var(--accent);color:#fff;font-size:10px;font-weight:700;padding:2px 7px;border-radius:99px}
-.chat-item.people-chat .chat-item-unread{background:var(--purple)}
 .chat-item-delete{width:22px;height:22px;border-radius:6px;display:grid;place-items:center;color:var(--text-dim);font-size:.8rem;opacity:0;transition:.2s}
 .chat-item:hover .chat-item-delete{opacity:1}
 .chat-item-delete:hover{background:var(--danger-bg);color:var(--danger)}
 .chats-empty{padding:24px 16px;text-align:center;color:var(--text-dim);font-size:.85rem}
 
-/* CHAT */
 .chat{display:flex;flex-direction:column;background:var(--bg);min-width:0;height:100%;min-height:0;overflow:hidden}
 .chat-header{padding:12px 20px;background:var(--surface);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px}
 .chat-header-info{flex:1}
@@ -148,13 +141,10 @@ textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(
 .send{width:46px;height:46px;border-radius:12px;flex:none;background:linear-gradient(135deg,var(--accent),var(--accent-deep));color:#fff;font-size:1.2rem;font-weight:700;display:grid;place-items:center;box-shadow:0 6px 16px rgba(126,203,126,.4);transition:.2s}
 .send:hover{transform:translateY(-2px)}
 .send:disabled{opacity:.4;cursor:not-allowed;transform:none}
-.ask-human-btn{width:46px;height:46px;border-radius:12px;flex:none;background:linear-gradient(135deg,var(--purple),var(--purple-deep));color:#fff;font-size:1.2rem;display:grid;place-items:center;box-shadow:0 6px 16px rgba(123,104,174,.4);transition:.2s;position:relative}
+.ask-human-btn{width:46px;height:46px;border-radius:12px;flex:none;background:linear-gradient(135deg,var(--purple),var(--purple-deep));color:#fff;font-size:1.2rem;display:grid;place-items:center;box-shadow:0 6px 16px rgba(123,104,174,.4);transition:.2s}
 .ask-human-btn:hover{transform:translateY(-2px)}
 .ask-human-btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
-.ask-human-btn .pulse{position:absolute;inset:-4px;border-radius:16px;border:2px solid var(--purple);animation:pulse-ring 2s infinite}
-@keyframes pulse-ring{0%{transform:scale(1);opacity:1}100%{transform:scale(1.3);opacity:0}}
 
-/* SETTINGS */
 .settings-panel{padding:18px;overflow-y:auto;background:var(--surface);border-left:1px solid var(--line)}
 .settings-panel::-webkit-scrollbar{width:6px}
 .settings-panel::-webkit-scrollbar-thumb{background:var(--accent-2);border-radius:99px}
@@ -175,7 +165,6 @@ select{width:100%;padding:9px 11px;border-radius:10px;background:var(--bg);borde
 .info b{color:var(--accent-deep)}
 .divider{height:1px;background:var(--line);margin:14px 0}
 
-/* QUEUE PANEL (вопросы от людей) */
 .queue-panel{position:fixed;right:20px;bottom:20px;z-index:50;width:340px;max-height:70vh;background:var(--surface);border-radius:var(--radius);box-shadow:0 20px 60px rgba(0,0,0,.25);border:1px solid var(--purple);display:none;flex-direction:column}
 .queue-panel.open{display:flex}
 .queue-header{padding:14px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;background:var(--purple-soft);border-radius:var(--radius) var(--radius) 0 0}
@@ -189,9 +178,8 @@ select{width:100%;padding:9px 11px;border-radius:10px;background:var(--bg);borde
 .queue-item-time{font-size:9px;color:var(--text-dim);margin-bottom:8px}
 .queue-answer-btn{width:100%;padding:8px;border-radius:8px;background:var(--purple);color:#fff;font-weight:700;font-size:.85rem;transition:.2s}
 .queue-answer-btn:hover{background:var(--purple-deep)}
-.queue-empty{padding:20px;text-align:center;color:var(--text-dim);font-size:.85rem}
+.queue-empty{padding:20px;text-align:center;color:var(--text-dim);font-size:.85rem;line-height:1.5}
 
-/* WELCOME */
 .welcome{flex:1;display:flex;align-items:center;justify-content:center;padding:30px}
 .welcome-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:36px;max-width:460px;box-shadow:var(--shadow);text-align:center}
 .welcome-card h2{font-size:1.5rem;margin-bottom:10px}
@@ -201,14 +189,12 @@ select{width:100%;padding:9px 11px;border-radius:10px;background:var(--bg);borde
 .hint-chip:hover{transform:translateY(-2px);background:var(--accent-2)}
 .hint-chip.human{background:var(--purple-soft);color:var(--purple-deep);border-color:var(--purple)}
 
-/* TOAST */
 .toast-container{position:fixed;bottom:20px;right:20px;z-index:90;display:flex;flex-direction:column;gap:8px}
 .toast{padding:10px 16px;border-radius:10px;background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--accent);box-shadow:var(--shadow);font-size:.88rem;animation:toastIn .3s ease}
 .toast.error{border-left-color:var(--danger)}
 .toast.human{border-left-color:var(--purple)}
 @keyframes toastIn{from{opacity:0;transform:translateX(20px)}}
 
-/* MODAL */
 .modal-overlay{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.5);backdrop-filter:blur(4px);display:none;align-items:flex-start;justify-content:center;padding:80px 20px}
 .modal-overlay.open{display:flex}
 .modal{background:var(--surface);border-radius:var(--radius);width:100%;max-width:560px;max-height:70vh;display:flex;flex-direction:column;box-shadow:0 20px 60px rgba(0,0,0,.3);border:1px solid var(--line)}
@@ -224,7 +210,6 @@ select{width:100%;padding:9px 11px;border-radius:10px;background:var(--bg);borde
 .search-result-text mark{background:var(--accent-soft);color:var(--accent-deep);padding:0 2px;border-radius:3px}
 .search-empty{padding:30px;text-align:center;color:var(--text-dim)}
 
-/* MOBILE */
 @media (max-width:900px){
   .main{grid-template-columns:1fr}
   .chats-panel,.settings-panel{position:fixed;top:63px;bottom:0;z-index:50;width:280px;transform:translateX(-100%);transition:.3s}
@@ -239,7 +224,6 @@ select{width:100%;padding:9px 11px;border-radius:10px;background:var(--bg);borde
 </head>
 <body>
 
-<!-- AUTH -->
 <div class="auth-overlay" id="authOverlay">
   <div class="auth-card">
     <h2>МЯГ-1 💚</h2>
@@ -264,14 +248,10 @@ select{width:100%;padding:9px 11px;border-radius:10px;background:var(--bg);borde
       <button type="submit" class="auth-btn" id="authBtn">Войти</button>
       <div class="auth-error" id="authError"></div>
     </form>
-    <div class="auth-footer">
-      Данные хранятся локально + P2P через Gun.js.<br>
-      Пароль хэшируется SHA-256.
-    </div>
+    <div class="auth-footer">Данные хранятся локально + P2P через Gun.js.<br>Пароль хэшируется SHA-256.</div>
   </div>
 </div>
 
-<!-- MAIN APP -->
 <header class="header hidden" id="mainApp">
   <button class="mobile-toggle" id="chatsToggle">☰</button>
   <div class="logo">М1</div>
@@ -280,7 +260,7 @@ select{width:100%;padding:9px 11px;border-radius:10px;background:var(--bg);borde
     <small>АССИСТЕНТ + РАНДОМ-ЧАТ</small>
   </div>
   <div class="header-actions">
-    <span class="online-count" id="onlineCount">🟢 0 онлайн</span>
+    <span class="online-count" id="onlineCount">🟡 Подключение...</span>
     <div class="status"><span class="dot"></span><span id="statusText">Готов</span></div>
     <button class="icon-btn" id="queueBtn" title="Вопросы от людей">💬</button>
     <button class="icon-btn" id="searchBtn" title="Поиск (Ctrl+K)">🔍</button>
@@ -350,25 +330,20 @@ select{width:100%;padding:9px 11px;border-radius:10px;background:var(--bg);borde
     <button class="btn btn-ghost" id="clearBtn">Очистить чат</button>
     <button class="btn btn-ghost" id="exportBtn">Экспорт чата</button>
     <button class="btn btn-danger" id="logoutBtn2">Выйти</button>
-    <div class="info">
-      <b>МЯГ-1</b> — ассистент + рандом-чат.<br>
-      P2P через Gun.js · бесплатно · без сервера.
-    </div>
+    <div class="info"><b>МЯГ-1</b> — ассистент + рандом-чат.<br>P2P через Gun.js · бесплатно.</div>
   </aside>
 </div>
 
-<!-- QUEUE PANEL -->
 <div class="queue-panel" id="queuePanel">
   <div class="queue-header">
     <h3>💬 Вопросы от людей</h3>
     <button class="queue-close" id="queueClose">✕</button>
   </div>
   <div class="queue-list" id="queueList">
-    <div class="queue-empty">Загрузка...</div>
+    <div class="queue-empty">Загрузка вопросов...</div>
   </div>
 </div>
 
-<!-- SEARCH MODAL -->
 <div class="modal-overlay" id="searchModal">
   <div class="modal">
     <div class="modal-header">
@@ -399,25 +374,28 @@ async function hashPassword(password) {
 }
 
 // ============ GUN.js P2P ============
+let gunConnected = false;
 const gun = Gun({
   peers: [
-    'https://gun-manhattan.herokuapp.com/gun',
-    'https://peer.wallie.io/gun'
+    'https://relay.peer.ooo/gun',
+    'https://gun-manhattan.herokuapp.com/gun'
   ],
-  localStorage: false,
-  radisk: false
+  localStorage: true,
+  radisk: true
 });
+gun.on('hi', () => { gunConnected = true; $('onlineCount').textContent = '🟢 P2P активен'; });
+gun.on('bye', () => { gunConnected = false; $('onlineCount').textContent = '🟡 Подключение...'; });
 
-const QUEUE_REF = gun.get('myag1_queue_v1');
-const ROOMS_REF = gun.get('myag1_rooms_v1');
-const PRESENCE_REF = gun.get('myag1_presence_v1');
+const QUEUE_REF = gun.get('myag1_queue_v3');
+const ROOMS_REF = gun.get('myag1_rooms_v3');
+const PRESENCE_REF = gun.get('myag1_presence_v3');
 
 // ============ STORAGE ============
-const DB_KEY = 'myag1_db_v3';
+const DB_KEY = 'myag1_db_v4';
 const SESSION_KEY = 'myag1_session_v2';
 const SETTINGS_KEY = 'myag1_settings_v3';
 
-function loadDB() { try { return JSON.parse(localStorage.getItem(DB_KEY)) || {users:{}, chats:{}}; } catch(e) { return {users:{}, chats:{}}; } }
+function loadDB() { try { return JSON.parse(localStorage.getItem(DB_KEY)) || {users:{}, chats:{}, peopleChats:{}}; } catch(e) { return {users:{}, chats:{}, peopleChats:{}}; } }
 function saveDB(db) { try { localStorage.setItem(DB_KEY, JSON.stringify(db)); } catch(e) {} }
 function loadSession() { try { return JSON.parse(localStorage.getItem(SESSION_KEY)); } catch(e) { return null; } }
 function saveSession(s) { if (s) localStorage.setItem(SESSION_KEY, JSON.stringify(s)); else localStorage.removeItem(SESSION_KEY); }
@@ -436,7 +414,7 @@ let isGenerating = false;
 let useLLM = settings.useLLM || false;
 let currentUser = null;
 let queueUnsub = null;
-let roomUnsubs = {};
+let queueTimeout = null;
 
 const $ = id => document.getElementById(id);
 const messagesEl = $('messages'), inputEl = $('input'), sendBtn = $('sendBtn');
@@ -481,6 +459,7 @@ $('authForm').addEventListener('submit', async (e) => {
     if (db.users[username]) { errEl.textContent = 'Пользователь уже существует'; return; }
     db.users[username] = { hash, created: Date.now() };
     db.chats[username] = [];
+    db.peopleChats[username] = [];
     saveDB(db);
     toast('Аккаунт создан!');
   } else {
@@ -490,6 +469,7 @@ $('authForm').addEventListener('submit', async (e) => {
   currentUser = username;
   saveSession({ username, loginTime: Date.now() });
   chats = db.chats[currentUser] || [];
+  peopleChats = db.peopleChats[currentUser] || [];
   enterApp();
 });
 
@@ -515,11 +495,8 @@ function enterApp() {
   if (chats.length === 0) createChat('Первый чат');
   else { activeChatId = chats[0].id; renderChatsList(); renderMessages(); }
   
-  // P2P presence
   setupPresence();
-  // Подписка на очередь вопросов
   subscribeQueue();
-  // Подписка на комнаты
   subscribeRooms();
 }
 
@@ -527,7 +504,6 @@ $('logoutBtn').addEventListener('click', logout);
 $('logoutBtn2').addEventListener('click', logout);
 function logout() {
   if (!confirm('Выйти из аккаунта?')) return;
-  // Убираем presence
   if (currentUser) PRESENCE_REF.get(currentUser).put(null);
   session = null; currentUser = null;
   saveSession(null);
@@ -537,6 +513,7 @@ function logout() {
 if (session && db.users[session.username]) {
   currentUser = session.username;
   chats = db.chats[currentUser] || [];
+  peopleChats = db.peopleChats[currentUser] || [];
   enterApp();
 }
 
@@ -545,60 +522,55 @@ function setupPresence() {
   if (!currentUser) return;
   const presence = PRESENCE_REF.get(currentUser);
   presence.put({ online: true, lastSeen: Date.now(), name: currentUser });
-  // Обновляем каждые 30 секунд
   const interval = setInterval(() => {
     presence.put({ online: true, lastSeen: Date.now(), name: currentUser });
   }, 30000);
-  // При закрытии
   window.addEventListener('beforeunload', () => {
     presence.put({ online: false, lastSeen: Date.now() });
     clearInterval(interval);
   });
-  // Считаем онлайн
-  PRESENCE_REF.map().on((data, key) => {
-    if (!data) return;
-    const now = Date.now();
-    const isOnline = data.online && (now - data.lastSeen) < 60000;
-    // Счётчик обновляется через render
-  });
-  setInterval(updateOnlineCount, 10000);
-  updateOnlineCount();
+  setTimeout(() => {
+    $('onlineCount').textContent = gunConnected ? '🟢 P2P активен' : '🟡 Подключение...';
+  }, 3000);
 }
 
-function updateOnlineCount() {
-  PRESENCE_REF.map().once((data, key) => {
-    let count = 0;
-    const now = Date.now();
-    if (data && data.online && (now - data.lastSeen) < 60000) count++;
-    // Это упрощённо — в реальности нужен map().once()
-  });
-  // Простой вариант: показываем "онлайн" если есть подключение
-  $('onlineCount').textContent = '🟢 P2P активен';
-}
-
-// ============ QUEUE (рандом-чат) ============
+// ============ QUEUE ============
 function subscribeQueue() {
-  if (queueUnsub) queueUnsub();
+  if (queueUnsub) { try { queueUnsub(); } catch(e) {} }
+  if (queueTimeout) clearTimeout(queueTimeout);
+  
   const list = $('queueList');
   list.innerHTML = '<div class="queue-empty">Загрузка вопросов...</div>';
   
   const questions = {};
-  queueUnsub = QUEUE_REF.map().on((data, key) => {
-    if (!key || !data) return;
-    if (data.from === currentUser) return; // свои не показываем
-    if (data.status !== 'waiting') {
-      delete questions[key];
+  let hasData = false;
+  
+  queueTimeout = setTimeout(() => {
+    if (!hasData) {
+      list.innerHTML = '<div class="queue-empty">P2P сеть недоступна.<br>Попробуй позже или проверь интернет.<br><br>ИИ-ассистент работает без P2P.</div>';
+    }
+  }, 5000);
+  
+  try {
+    queueUnsub = QUEUE_REF.map().on((data, key) => {
+      if (!key) return;
+      hasData = true;
+      clearTimeout(queueTimeout);
+      
+      if (!data) { delete questions[key]; renderQueue(questions); return; }
+      if (data.from === currentUser) return;
+      if (data.status !== 'waiting') { delete questions[key]; renderQueue(questions); return; }
+      if (Date.now() - data.timestamp > 300000) {
+        QUEUE_REF.get(key).put({ ...data, status: 'expired' });
+        return;
+      }
+      questions[key] = data;
       renderQueue(questions);
-      return;
-    }
-    // Удаляем старые (>5 минут)
-    if (Date.now() - data.timestamp > 300000) {
-      QUEUE_REF.get(key).put({ ...data, status: 'expired' });
-      return;
-    }
-    questions[key] = data;
-    renderQueue(questions);
-  });
+    });
+  } catch(e) {
+    console.error('Queue error:', e);
+    list.innerHTML = '<div class="queue-empty">Ошибка подключения.</div>';
+  }
 }
 
 function renderQueue(questions) {
@@ -632,20 +604,17 @@ function answerQuestion(key, question) {
     participants: [currentUser, question.from],
     created: Date.now(),
     initialQuestion: question.text,
-    messages: []
+    messages: [{ role:'human', from:question.from, text:question.text, time:new Date().toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'}) }]
   };
   
-  // Создаём комнату
   ROOMS_REF.get(roomId).put(roomData);
-  // Обновляем статус вопроса
   QUEUE_REF.get(key).put({ ...question, status: 'matched', roomId, answeredBy: currentUser });
   
-  // Создаём чат у себя
   const peopleChat = {
     id: roomId,
     title: 'Чат с ' + question.from,
     partner: question.from,
-    messages: [{ role:'human', from:question.from, text:question.text, time:new Date().toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'}) }],
+    messages: roomData.messages,
     createdAt: Date.now(),
     unread: 0
   };
@@ -655,7 +624,6 @@ function answerQuestion(key, question) {
   toast('Ты ответил ' + question.from + '! Чат создан.', 'human');
   $('queuePanel').classList.remove('open');
   
-  // Переключаемся на вкладку людей
   activeTab = 'people';
   document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
   document.querySelector('[data-tab="people"]').classList.add('active');
@@ -681,19 +649,17 @@ function askHuman() {
   });
   
   inputEl.value = '';
-  toast('Вопрос отправлен! Ждём ответа от человека...', 'human');
-  
-  // Автоматически открываем панель очереди, чтобы видеть активность
+  toast('Вопрос отправлен! Ждём ответа...', 'human');
   $('queuePanel').classList.add('open');
 }
 
 $('askHumanBtn').addEventListener('click', askHuman);
 
-// ============ ROOMS (приватные чаты) ============
+// ============ ROOMS ============
 function subscribeRooms() {
   ROOMS_REF.map().on((data, key) => {
     if (!key || !data) return;
-    if (!data.participants || !data.participants.includes(currentUser)) return;
+    if (!data.participants || !Array.isArray(data.participants) || !data.participants.includes(currentUser)) return;
     
     const existing = peopleChats.find(c => c.id === key);
     if (!existing) {
@@ -708,13 +674,10 @@ function subscribeRooms() {
       });
       savePeopleChats();
       renderChatsList();
-      toast('Новый чат с ' + partner + '!', 'human');
+      if (activeTab === 'people') toast('Новый чат с ' + partner + '!', 'human');
     } else {
-      // Обновляем сообщения
       existing.messages = data.messages || [];
-      if (activeChatId !== key) {
-        existing.unread = (existing.unread || 0) + 1;
-      }
+      if (activeChatId !== key) existing.unread = (existing.unread || 0) + 1;
       savePeopleChats();
       renderChatsList();
       if (activeChatId === key) renderMessages();
@@ -734,14 +697,17 @@ function sendHumanMessage(text) {
     time: new Date().toLocaleTimeString('ru-RU', {hour:'2-digit', minute:'2-digit'})
   };
   
-  ROOMS_REF.get(activeChatId).get('messages').set(msg);
-  // Также обновляем локально для мгновенного отображения
+  const roomRef = ROOMS_REF.get(activeChatId);
+  roomRef.get('messages').set(msg);
   chat.messages.push(msg);
   savePeopleChats();
+  
+  const msgObj = { id: 'msg_' + Date.now().toString(36), role:'human', from:currentUser, text:msg.text, time:msg.time };
+  addMessageToDOM(msgObj);
+  setTimeout(() => messagesEl.scrollTop = messagesEl.scrollHeight, 50);
 }
 
 function savePeopleChats() {
-  db.peopleChats = db.peopleChats || {};
   db.peopleChats[currentUser] = peopleChats;
   saveDB(db);
 }
@@ -766,7 +732,7 @@ function deleteChat(id) {
 }
 
 function deletePeopleChat(id) {
-  if (!confirm('Удалить чат? Переписка исчезнет.')) return;
+  if (!confirm('Удалить чат?')) return;
   peopleChats = peopleChats.filter(c => c.id !== id);
   savePeopleChats();
   if (activeChatId === id) { activeChatId = peopleChats[0]?.id || null; }
@@ -827,7 +793,7 @@ function renderChatsList() {
       <div class="chat-item-icon">${activeTab === 'ai' ? '🤖' : '👤'}</div>
       <div class="chat-item-info">
         <div class="chat-item-title">${escapeHtml(chat.title)}</div>
-        <div class="chat-item-date">${escapeHtml(preview)}${chat.unread ? ' · ' + chat.unread : ''}</div>
+        <div class="chat-item-date">${escapeHtml(preview)}</div>
       </div>
       <button class="chat-item-delete" title="Удалить">✕</button>
     `;
@@ -905,13 +871,8 @@ function showWelcome() {
   messagesEl.querySelectorAll('.hint-chip').forEach(c => {
     c.addEventListener('click', () => {
       const h = c.dataset.h;
-      if (h.startsWith('human:')) {
-        inputEl.value = h.slice(6);
-        askHuman();
-      } else {
-        inputEl.value = h;
-        sendMessage();
-      }
+      if (h.startsWith('human:')) { inputEl.value = h.slice(6); askHuman(); }
+      else { inputEl.value = h; sendMessage(); }
     });
   });
 }
@@ -926,11 +887,8 @@ function addMessageToDOM(m, animate=true) {
   
   const ava = document.createElement('div');
   ava.className = 'ava';
-  if (isHuman) {
-    ava.textContent = m.from === currentUser ? 'ТЫ' : (m.from || '?')[0].toUpperCase();
-  } else {
-    ava.textContent = m.role === 'user' ? 'ТЫ' : 'М1';
-  }
+  if (isHuman) ava.textContent = m.from === currentUser ? 'ТЫ' : (m.from || '?')[0].toUpperCase();
+  else ava.textContent = m.role === 'user' ? 'ТЫ' : 'М1';
   
   const wrap = document.createElement('div');
   wrap.className = 'm-wrap';
@@ -942,7 +900,7 @@ function addMessageToDOM(m, animate=true) {
   const textNode = document.createTextNode(m.text || '');
   bubble.appendChild(textNode);
   
-  // Потом кнопки действий (для ботов/ИИ)
+  // Потом кнопки действий
   if (!isHuman || m.from === currentUser) {
     const actions = document.createElement('div');
     actions.className = 'msg-actions';
@@ -1127,7 +1085,6 @@ async function sendMessage(textOverride) {
   const chat = getCurrentChat();
   if (!chat) return;
   
-  // Если это чат с человеком — отправляем через Gun
   if (activeTab === 'people') {
     sendHumanMessage(text);
     inputEl.value = '';
@@ -1160,7 +1117,7 @@ async function sendMessage(textOverride) {
       
       const msg = { id: 'msg_' + Date.now().toString(36) + 'b', role:'bot', text:'', time };
       chat.messages.push(msg);
-      const { msg: msgEl, textNode } = addMessageToDOM(msg);
+      const { textNode } = addMessageToDOM(msg);
       
       const reader = response.body.getReader();
       const decoder = new TextDecoder();
@@ -1287,11 +1244,9 @@ inputEl.addEventListener('keydown', e => {
   if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMessage(); }
 });
 
-// ============ QUEUE UI ============
 $('queueBtn').addEventListener('click', () => $('queuePanel').classList.toggle('open'));
 $('queueClose').addEventListener('click', () => $('queuePanel').classList.remove('open'));
 
-// ============ SEARCH ============
 $('searchBtn').addEventListener('click', openSearch);
 $('searchClose').addEventListener('click', closeSearch);
 $('searchModal').addEventListener('click', (e) => { if (e.target.id === 'searchModal') closeSearch(); });
@@ -1326,7 +1281,6 @@ function doSearch(query) {
   });
 }
 
-// ============ THEME ============
 $('themeBtn').addEventListener('click', () => {
   const current = document.documentElement.dataset.theme || 'light';
   const next = current === 'dark' ? 'light' : 'dark';
@@ -1337,37 +1291,17 @@ $('themeBtn').addEventListener('click', () => {
 });
 if (settings.theme === 'dark') $('themeBtn').textContent = '☀';
 
-// ============ MOBILE ============
 function closeMobile() { $('chatsPanel').classList.remove('open'); $('settingsPanel').classList.remove('open'); }
 $('chatsToggle').addEventListener('click', () => { $('chatsPanel').classList.toggle('open'); $('settingsPanel').classList.remove('open'); });
 $('settingsToggle').addEventListener('click', () => { $('settingsPanel').classList.toggle('open'); $('chatsPanel').classList.remove('open'); });
 
-// ============ HOTKEYS ============
 document.addEventListener('keydown', (e) => {
   if (e.ctrlKey && e.key === 'k') { e.preventDefault(); if (currentUser) openSearch(); }
   if (e.ctrlKey && e.key === 'n') { e.preventDefault(); if (currentUser && activeTab === 'ai') createChat(); }
   if (e.key === 'Escape') { closeSearch(); closeMobile(); $('queuePanel').classList.remove('open'); }
 });
 
-// ============ INIT ============
 updateSettingsUI();
-
-// Загрузка peopleChats при входе
-function loadPeopleChats() {
-  db.peopleChats = db.peopleChats || {};
-  peopleChats = db.peopleChats[currentUser] || [];
-}
-// Переопределяем enterApp чтобы грузить peopleChats
-const origEnterApp = enterApp;
-enterApp = function() {
-  loadPeopleChats();
-  origEnterApp();
-};
-
-// Если уже вошли — перезагружаем
-if (currentUser) {
-  loadPeopleChats();
-}
 </script>
 </body>
 </html>
